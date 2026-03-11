@@ -1,0 +1,49 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:  # 允许手动触发
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Prepare Deployment
+        run: |
+          # 如果游戏在wechat-snake目录，移动到根目录
+          if [ -d "wechat-snake" ]; then
+            echo "移动wechat-snake内容到根目录..."
+            cp -r wechat-snake/* .
+            rm -rf wechat-snake/
+          fi
+          
+          # 创建.nojekyll文件禁用Jekyll处理
+          touch .nojekyll
+          
+          # 创建CNAME文件（如果需要自定义域名）
+          # echo "example.com" > CNAME
+          
+          echo "部署文件准备完成"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
