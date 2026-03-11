@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game | Beautiful Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> Neon Snake</h1>
+            <p class="subtitle">A visually stunning snake experience</p>
+        </header>
+
+        <div class="game-area">
+            <div class="side-panel left-panel">
+                <div class="score-board">
+                    <h2><i class="fas fa-chart-line"></i> Score</h2>
+                    <div class="score-value" id="score">0</div>
+                    <div class="high-score">
+                        <span>High Score: </span>
+                        <span id="high-score">0</span>
+                    </div>
+                </div>
+                <div class="controls">
+                    <h2><i class="fas fa-gamepad"></i> Controls</h2>
+                    <div class="control-keys">
+                        <div class="key-row">
+                            <div class="key"><i class="fas fa-arrow-up"></i></div>
+                            <span>Up</span>
+                        </div>
+                        <div class="key-row">
+                            <div class="key"><i class="fas fa-arrow-left"></i></div>
+                            <div class="key"><i class="fas fa-arrow-down"></i></div>
+                            <div class="key"><i class="fas fa-arrow-right"></i></div>
+                            <span>Left / Down / Right</span>
+                        </div>
+                        <div class="key-row">
+                            <div class="key">P</div>
+                            <span>Pause / Resume</span>
+                        </div>
+                        <div class="key-row">
+                            <div class="key">R</div>
+                            <span>Restart</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-container">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+                <div class="game-overlay" id="startScreen">
+                    <h2>Ready to Play?</h2>
+                    <p>Control the snake with arrow keys. Eat the glowing food to grow!</p>
+                    <button id="startBtn" class="btn glow"><i class="fas fa-play"></i> Start Game</button>
+                    <div class="difficulty">
+                        <p>Select Difficulty:</p>
+                        <div class="difficulty-buttons">
+                            <button class="difficulty-btn active" data-speed="150">Easy</button>
+                            <button class="difficulty-btn" data-speed="100">Medium</button>
+                            <button class="difficulty-btn" data-speed="70">Hard</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-overlay hidden" id="gameOverScreen">
+                    <h2>Game Over!</h2>
+                    <p>Your score: <span id="finalScore">0</span></p>
+                    <button id="restartBtn" class="btn glow"><i class="fas fa-redo"></i> Play Again</button>
+                </div>
+                <div class="game-overlay hidden" id="pauseScreen">
+                    <h2>Game Paused</h2>
+                    <p>Take a break, you're doing great!</p>
+                    <button id="resumeBtn" class="btn glow"><i class="fas fa-play"></i> Resume</button>
+                </div>
+            </div>
+
+            <div class="side-panel right-panel">
+                <div class="stats">
+                    <h2><i class="fas fa-chart-bar"></i> Stats</h2>
+                    <div class="stat-item">
+                        <span>Length:</span>
+                        <span id="snake-length">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Food eaten:</span>
+                        <span id="food-eaten">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Speed:</span>
+                        <span id="game-speed">Medium</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Time:</span>
+                        <span id="game-time">00:00</span>
+                    </div>
+                </div>
+                <div class="instructions">
+                    <h2><i class="fas fa-lightbulb"></i> Tips</h2>
+                    <ul>
+                        <li>Eat <span class="food-sample"></span> to grow longer</li>
+                        <li>Avoid hitting walls or yourself</li>
+                        <li>Speed increases every 5 foods</li>
+                        <li>Try to beat your high score!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Created with <i class="fas fa-heart"></i> for sc-tri-integration | <span id="current-year">2026</span></p>
+            <p class="footer-note">Use arrow keys to play. Pause with 'P'. Restart with 'R'.</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
