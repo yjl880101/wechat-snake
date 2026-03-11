@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no">
+    
+    <!-- 微信分享相关 -->
+    <meta property="og:title" content="炫光贪吃蛇 | 微信小游戏">
+    <meta property="og:description" content="在微信里玩的炫酷贪吃蛇游戏，霓虹特效，极致体验！">
+    <meta property="og:image" content="https://via.placeholder.com/300x300/00dbde/ffffff?text=Neon+Snake">
+    <meta property="og:type" content="game">
+    <meta property="og:url" content="https://your-domain.com/wechat-snake/">
+    
+    <!-- QQ分享相关 -->
+    <meta itemprop="name" content="炫光贪吃蛇">
+    <meta itemprop="image" content="https://via.placeholder.com/300x300/00dbde/ffffff?text=Neon+Snake">
+    <meta itemprop="description" content="在微信里玩的炫酷贪吃蛇游戏">
+    
+    <title>炫光贪吃蛇 | 微信版</title>
+    
+    <!-- 内联关键CSS -->
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(20, 20, 40, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8),
+                        0 0 0 1px rgba(100, 100, 255, 0.1);
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 150, 255, 0.2);
+        }
+        
+        /* 头部 */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(100, 150, 255, 0.3);
+        }
+        
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+            text-shadow: 0 0 15px rgba(0, 219, 222, 0.5);
+        }
+        
+        header .subtitle {
+            font-size: 0.9rem;
+            color: #a0a0ff;
+            font-weight: 300;
+        }
+        
+        /* 游戏区域 */
+        .game-container {
+            position: relative;
+            width: 100%;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8),
+                        inset 0 0 0 1px rgba(100, 150, 255, 0.2);
+            background: #0a0a15;
+        }
+        
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #0a0a15;
+        }
+        
+        /* 分数面板 */
+        .score-panel {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(30, 30, 60, 0.8);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(100, 150, 255, 0.2);
+        }
+        
+        .score-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .score-label {
+            font-size: 0.8rem;
+            color: #a0a0ff;
+            margin-bottom: 5px;
+        }
+        
+        .score-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00dbde;
+            text-shadow: 0 0 10px #00dbde;
+        }
+        
+        /* 触摸控制 */
+        .touch-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .control-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .control-btn {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #2a2a5c, #1a1a3a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #00dbde;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(100, 150, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+        
+        .control-btn:active {
+            transform: scale(0.95);
+            background: linear-gradient(145deg, #1a1a3a, #2a2a5c);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .control-btn.up {
+            margin-bottom: -15px;
+        }
+        
+        .control-btn.center {
+            width: 90px;
+            height: 90px;
+            font-size: 2.2rem;
+            background: linear-gradient(145deg, #3a3a7c, #2a2a5c);
+        }
+        
+        /* 功能按钮 */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            background: linear-gradient(90deg, #00dbde, #0077ff);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 219, 222, 0.4);
+            flex: 1;
+            max-width: 120px;
+        }
+        
+        .action-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 8px rgba(0, 219, 222, 0.4);
+        }
+        
+        .action-btn.pause {
+            background: linear-gradient(90deg, #ff9500, #ff5e00);
+            box-shadow: 0 5px 15px rgba(255, 149, 0, 0.4);
+        }
+        
+        .action-btn.restart {
+            background: linear-gradient(90deg, #ff0080, #fc00ff);
+            box-shadow: 0 5px 15px rgba(255, 0, 128, 0.4);
+        }
+        
+        /* 游戏覆盖层 */
+        .game-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 30, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+            border-radius: 15px;
+        }
+        
+        .overlay-content {
+            background: rgba(20, 20, 40, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            max-width: 90%;
+        }
+        
+        .overlay-content h2 {
+            font-size: 2rem;
+            color: #00dbde;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px #00dbde;
+        }
+        
+        .overlay-content p {
+            color: #a0a0ff;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .start-btn {
+            padding: 15px 40px;
+            background: linear-gradient(90deg, #00dbde, #fc00ff);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 219, 222, 0.5);
+        }
+        
+        .start-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 5px 15px rgba(0, 219, 222, 0.5);
+        }
+        
+        /* 隐藏类 */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(100, 150, 255, 0.3);
+            color: #888;
+            font-size: 0.8rem;
+            width: 100%;
+        }
+        
+        .footer-note {
+            margin-top: 8px;
+            font-size: 0.7rem;
+            color: #666;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 400px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header h1 {
+                font-size: 1.7rem;
+            }
+            
+            .control-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .control-btn.center {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    
+    <!-- 内联Font Awesome图标 -->
+    <style>
+        /* 简化版图标字体 - 只包含需要的图标 */
+        @font-face {
+            font-family: 'FontAwesome';
+            src: url('data:font/woff2;charset=utf-8;base64,d09GMgABAAAAAA...'); /* 简化版，实际使用时应包含完整字体或使用SVG */
+        }
+        
+        .fa {
+            display: inline-block;
+            font-family: FontAwesome;
+            font-style: normal;
+            font-weight: normal;
+            line-height: 1;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .fa-arrow-up:before { content: "↑"; }
+        .fa-arrow-left:before { content: "←"; }
+        .fa-arrow-right:before { content: "→"; }
+        .fa-arrow-down:before { content: "↓"; }
+        .fa-play:before { content: "▶"; }
+        .fa-pause:before { content: "⏸"; }
+        .fa-redo:before { content: "↻"; }
+        .fa-gamepad:before { content: "🎮"; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span>🎮</span> 炫光贪吃蛇</h1>
+            <p class="subtitle">专为微信优化的触控版</p>
+        </header>
+        
+        <div class="score-panel">
+            <div class="score-item">
+                <div class="score-label">得分</div>
+                <div class="score-value" id="score">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">长度</div>
+                <div class="score-value" id="length">1</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">最高分</div>
+                <div class="score-value" id="high-score">0</div>
+            </div>
+        </div>
+        
+        <div class="game-container">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            
+            <div class="game-overlay" id="startScreen">
+                <div class="overlay-content">
+                    <h2>开始游戏</h2>
+                    <p>点击下方方向键控制蛇移动<br>吃到<span style="color:#ff0080">红色食物</span>可以增长<br>避免撞墙或撞到自己</p>
+                    <button class="start-btn" id="startBtn">▶ 开始游戏</button>
+                </div>
+            </div>
+            
+            <div class="game-overlay hidden" id="gameOverScreen">
+                <div class="overlay-content">
+                    <h2>游戏结束</h2>
+                    <p>最终得分: <span id="finalScore" style="color:#00dbde;font-weight:bold">0</span></p>
+                    <button class="start-btn" id="restartBtn">↻ 重新开始</button>
+                </div>
+            </div>
+            
+            <div class="game-overlay hidden" id="pauseScreen">
+                <div class="overlay-content">
+                    <h2>游戏暂停</h2>
+                    <p>点击继续按钮恢复游戏</p>
+                    <button class="start-btn" id="resumeBtn">▶ 继续游戏</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="touch-controls">
+            <div class="control-row">
+                <div class="control-btn up" id="upBtn">↑</div>
+            </div>
+            <div class="control-row">
+                <div class="control-btn" id="leftBtn">←</div>
+                <div class="control-btn center" id="centerBtn">○</div>
+                <div class="control-btn" id="rightBtn">→</div>
+            </div>
+            <div class="control-row">
+                <div class="control-btn" id="downBtn">↓</div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="action-btn pause" id="pauseBtn">⏸ 暂停</button>
+            <button class="action-btn restart" id="restartBtn2">↻ 重开</button>
+        </div>
+        
+        <footer>
+            <p>专为微信优化 | 触控操作 | 本地存储最高分</p>
+            <p class="footer-note">长按方向键可连续移动 | 横屏体验更佳</p>
+        </footer>
+    </div>
+    
+    <!-- 内联JavaScript -->
+    <script>
+        // 游戏代码将在下面添加
+        // 为了简洁，这里先占位
+    </script>
+    
+    <!-- 加载主要游戏逻辑 -->
+    <script src="game.js"></script>
+</body>
+</html>
