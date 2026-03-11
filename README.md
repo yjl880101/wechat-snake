@@ -1,163 +1,142 @@
-# 微信贪吃蛇游戏部署
+# 微信版贪吃蛇游戏
 
-包含两个版本的贪吃蛇游戏：
-1. `snake-game/` - 桌面版贪吃蛇（炫光效果）
-2. `wechat-snake/` - 微信优化版（触控操作）
+专为微信环境优化的触控版贪吃蛇游戏，具有炫光视觉效果和流畅的触摸操作体验。
 
-## 快速部署到GitHub Pages
+## 特性
 
-### 方法一：使用部署脚本（推荐）
+- 🎮 **专为微信优化** - 适配微信内置浏览器，添加微信分享meta标签
+- 👆 **触摸控制** - 专为手机设计的触摸方向控制按钮
+- 🌈 **炫光视觉效果** - 霓虹渐变色彩，动态光影效果
+- 📱 **响应式设计** - 适配不同尺寸的手机屏幕
+- 💾 **本地存储** - 自动保存最高分记录
+- ⚡ **性能优化** - 精简代码，快速加载
+- 🎯 **游戏功能** - 暂停/继续、重新开始、难度递增
 
-1. **获取GitHub Token**
-   - 访问 https://github.com/settings/tokens
-   - 点击 "Generate new token" → "Generate new token (classic)"
-   - 勾选 `repo` 权限
-   - 复制生成的token
+## 文件结构
 
-2. **运行部署脚本**
-   ```bash
-   # 进入项目目录
-   cd sc-tri-integration
-   
-   # 给脚本执行权限
-   chmod +x deploy-to-github.sh
-   
-   # 运行脚本
-   ./deploy-to-github.sh
-   ```
-
-3. **按照提示输入信息**
-   - GitHub用户名
-   - 仓库名（默认：wechat-snake）
-   - 仓库描述
-   - GitHub Token
-
-脚本会自动创建GitHub仓库、配置Pages并部署游戏。
-
-### 方法二：手动部署
-
-1. **在GitHub创建新仓库**
-   - 仓库名：`wechat-snake`
-   - 公开仓库
-   - 不要初始化README
-
-2. **推送代码到GitHub**
-   ```bash
-   cd sc-tri-integration
-   
-   # 初始化git（如果未初始化）
-   git init
-   
-   # 添加远程仓库
-   git remote add origin https://github.com/你的用户名/wechat-snake.git
-   
-   # 创建并切换到gh-pages分支
-   git checkout -b gh-pages
-   
-   # 将wechat-snake内容移到根目录
-   cp -r wechat-snake/* .
-   rm -rf wechat-snake/
-   touch .nojekyll
-   
-   # 提交并推送
-   git add .
-   git commit -m "Deploy to GitHub Pages"
-   git push -u origin gh-pages --force
-   ```
-
-3. **启用GitHub Pages**
-   - 进入仓库设置 → Pages
-   - 分支选择 `gh-pages`，目录选择 `/ (root)`
-   - 点击 Save
-
-### 方法三：使用GitHub Actions（自动部署）
-
-仓库已包含 `.github/workflows/deploy.yml` 文件。
-
-1. 推送代码到 `main` 或 `master` 分支
-2. GitHub Actions会自动部署到Pages
-3. 访问 `https://你的用户名.github.io/wechat-snake`
-
-## 游戏链接
-
-部署成功后，游戏地址为：
 ```
-https://你的用户名.github.io/wechat-snake
+wechat-snake/
+├── index.html          # 主页面（已内联关键CSS）
+├── game.js            # 游戏逻辑代码
+└── README.md          # 说明文档
 ```
 
-## 在微信中打开
+## 使用方法
 
-1. 复制游戏链接
-2. 在微信中发送给好友或文件传输助手
-3. 点击链接即可开始游戏
+### 1. 本地预览
+直接在浏览器中打开 `index.html` 文件即可预览游戏。
 
-### 微信分享优化
+### 2. 微信中使用
+将文件部署到服务器后，在微信中发送链接或通过公众号菜单访问。
 
-如需更好的分享效果，修改 `wechat-snake/index.html` 中的以下meta标签：
+### 3. 部署建议
+
+#### 选项A: GitHub Pages (免费)
+1. 创建GitHub仓库
+2. 将 `wechat-snake` 文件夹上传
+3. 开启GitHub Pages功能
+4. 访问生成的链接: `https://[username].github.io/[repo]/wechat-snake/`
+
+#### 选项B: 国内静态托管 (推荐)
+- **腾讯云COS** + **CDN** - 速度快，适合国内访问
+- **阿里云OSS** - 类似腾讯云COS
+- **七牛云** - 专为静态文件优化
+
+#### 选项C: 自有服务器
+上传到任何支持静态文件的Web服务器（Nginx、Apache等）。
+
+### 4. 微信分享优化
+如需更好的微信分享体验，请修改 `index.html` 中的以下meta标签：
 ```html
-<meta property="og:image" content="分享图片URL">
-<meta property="og:url" content="游戏页面URL">
+<meta property="og:image" content="你的分享图片URL">
+<meta property="og:url" content="你的页面URL">
 ```
 
-建议分享图片尺寸：300×300像素。
+建议分享图片尺寸：300×300像素，格式PNG或JPG。
 
-## 本地测试
+## 游戏操作
 
-```bash
-cd sc-tri-integration/wechat-snake
-# 用浏览器打开 index.html
+### 控制方式
+1. **触摸控制** - 点击屏幕下方的方向按钮
+2. **长按** - 长按方向键可连续移动
+3. **键盘控制** (备用) - 方向键控制移动，空格键暂停
+
+### 游戏规则
+1. 使用方向键控制蛇移动
+2. 吃到红色食物可以增长身体
+3. 避免撞到墙壁或自己的身体
+4. 每吃5个食物游戏速度会加快
+5. 游戏结束后可以查看最终得分
+
+### 按钮功能
+- **▶ 开始游戏** - 开始新游戏
+- **⏸ 暂停** - 暂停/继续游戏
+- **↻ 重开** - 重新开始游戏
+- **方向键** - 控制蛇移动方向
+
+## 技术细节
+
+### 兼容性
+- ✅ 微信内置浏览器
+- ✅ Chrome Mobile
+- ✅ Safari iOS
+- ✅ 大多数现代浏览器
+
+### 性能优化
+- 内联关键CSS，减少HTTP请求
+- 使用requestAnimationFrame优化动画
+- 精简的JavaScript代码
+- 触摸事件防抖处理
+
+### 本地存储
+使用 `localStorage` 保存最高分，数据存储在用户本地浏览器中。
+
+## 自定义修改
+
+### 调整游戏难度
+修改 `game.js` 中的 `CONFIG` 对象：
+```javascript
+const CONFIG = {
+    INITIAL_SPEED: 150,      // 初始速度（毫秒）
+    SPEED_INCREMENT: 10,     // 加速幅度
+    SCORE_PER_FOOD: 10       // 每个食物得分
+};
 ```
 
-## 项目结构
+### 修改视觉样式
+修改 `index.html` 中的CSS部分，调整颜色、尺寸等。
 
-```
-sc-tri-integration/
-├── snake-game/          # 桌面版贪吃蛇
-│   ├── index.html
-│   ├── style.css
-│   └── game.js
-├── wechat-snake/        # 微信版贪吃蛇
-│   ├── index.html
-│   ├── game.js
-│   └── README.md
-├── .github/workflows/   # GitHub Actions配置
-│   └── deploy.yml
-├── deploy-to-github.sh  # 部署脚本
-└── README.md            # 本文件
-```
+## 常见问题
 
-## 更新游戏
+### Q: 在微信中打开显示空白？
+A: 检查是否有跨域问题，确保所有资源使用HTTPS协议。
 
-1. 修改代码
-2. 提交更改
-3. 重新运行部署脚本或直接推送：
-   ```bash
-   git add .
-   git commit -m "更新游戏"
-   git push origin gh-pages
-   ```
+### Q: 触摸控制不灵敏？
+A: 尝试调整 `CONFIG.TOUCH_HOLD_DELAY` 值，降低延迟。
 
-## 故障排除
+### Q: 游戏在旧手机上卡顿？
+A: 可以降低画布尺寸或关闭部分视觉效果。
 
-### 页面显示404
-- 等待几分钟让GitHub Pages生效
-- 检查仓库设置中Pages配置
+### Q: 如何重置最高分？
+A: 在浏览器控制台执行 `localStorage.removeItem('wechatSnakeHighScore')`
 
-### 微信中无法打开
-- 确保使用HTTPS链接
-- 检查是否有内容被微信屏蔽
+## 更新日志
 
-### 部署脚本失败
-- 检查GitHub Token权限
-- 确保网络连接正常
-- 手动执行脚本中的步骤
-
-## 技术支持
-
-如有问题，请参考：
-- [GitHub Pages文档](https://docs.github.com/pages)
-- [微信网页开发指南](https://developers.weixin.qq.com/doc/offiaccount/OA_Web_Apps/Web_Developer_Tools.html)
+### v1.0.0 (2026-03-11)
+- 初始版本发布
+- 微信环境适配
+- 触摸控制优化
+- 炫光视觉效果
+- 本地分数存储
 
 ## 许可证
 
-MIT License - 自由使用、修改和分发。
+MIT License - 可以自由使用、修改和分发。
+
+## 联系
+
+如有问题或建议，请联系开发者。
+
+---
+
+**提示**: 为了获得最佳体验，建议在微信中将页面添加到收藏或桌面快捷方式。
